@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mirrorform | Digital twins that learn</title>
+<meta name="description" content="Mirrorform is building software that learns how physical equipment behaves. Test operating decisions in a digital twin before changing a real system.">
+<meta name="theme-color" content="#101010">
+<link rel="icon" href="assets/symbol.svg">
+<link rel="preload" href="assets/space-grotesk.ttf" as="font" type="font/ttf" crossorigin>
+<link rel="stylesheet" href="style.css">
+<script defer src="site.js"></script>
+</head>
+<body id="top">
+<header class="wrap">
+ <a href="#top" class="brand"><img src="assets/mirrorform.svg" alt="Mirrorform" width="585" height="100"></a>
+ <button id="menu" aria-expanded="false" aria-controls="links">Menu</button>
+ <nav id="links" aria-label="Primary">
+ <a href="#approach">How it works</a><a href="#applications">Applications</a><a href="#about">About</a>
+ <a class="contact" href="#contact">Get in touch <span aria-hidden="true">↗</span></a>
+ </nav>
+</header>
+<main>
+ <section class="hero wrap">
+  <h1>Digital twins that learn.</h1>
+  <p>We’re building software that uses physics and sensor data to predict how your equipment will respond to a change.</p>
+  <a class="action" href="#applications">Explore the demo <span aria-hidden="true">↓</span></a>
+  <figure class="pair">
+   <div><img src="assets/mine.webp" alt="Open-pit mine with solar arrays, battery containers, power lines and an ore crusher" width="836" height="712" fetchpriority="high"><span>Mine-site microgrid</span></div>
+   <svg viewBox="0 0 180 64" aria-hidden="true"><path d="M3 32H34 C39 32 39 28 42 28 S47 39 50 39 S55 22 58 22 S63 46 66 46 S71 12 74 12 S79 56 82 56 S87 4 90 4 S95 56 98 56 S103 12 106 12 S111 46 114 46 S119 22 122 22 S127 39 130 39 S135 28 138 28 S141 32 146 32H177"/><circle cx="3" cy="32" r="3"/><circle cx="177" cy="32" r="3"/></svg>
+   <div><img src="assets/mine-twin.webp" alt="Copper wireframe of the same mine showing how power reaches the crusher" width="836" height="712" fetchpriority="high"><span>Digital twin</span></div>
+  </figure>
+ </section>
+ <section id="approach" class="block">
+  <div class="wrap split">
+   <div><h2>From sensor data<br>to a working model.</h2>
+   <p>Two cold rooms can have the same compressor and warm up at different rates. Insulation, inventory and door traffic all matter.</p>
+   <p>We’re developing software that builds a digital twin of each site from equipment specifications and operating records. The twin uses physics to predict what would happen under a different schedule.</p>
+   <details><summary>How do you check a prediction?</summary><p>Set aside a real operating change, such as a compressor shutdown. Give the twin only what was known beforehand, then compare its predictions with the actual temperatures and restart power.</p></details>
+   <details><summary>What if the sensors miss something?</summary><p>Two models can fit the same history yet disagree on a decision. Our goal is to flag that uncertainty and identify the measurement that would help, such as a temperature reading inside the stored goods.</p></details></div>
+   <figure class="orbit"><video muted loop playsinline preload="none" poster="assets/orbit.webp" aria-label="Copper trajectories tracing a Halvorsen attractor"><source src="assets/orbit.mp4" type="video/mp4"></video><button id="motion" aria-label="Play animation">Play</button></figure>
+  </div>
+ </section>
+ <section id="applications" class="block">
+  <div class="wrap">
+   <h2>Try a change in software.</h2>
+   <p>Choose a system and adjust one operating decision. These examples use simulated data, not measurements from a customer site.</p>
+   <div class="choices" role="group" aria-label="Choose an application">
+    <button aria-pressed="true" data-mode="mine">Mine-site microgrids</button>
+    <button aria-pressed="false" data-mode="cold">Industrial refrigeration</button>
+   </div>
+   <div class="experiment" data-ui>
+    <div class="settings">
+     <h3 id="question">How long can cooling pause?</h3>
+     <p id="explain">A cold room starts at −22 °C. Try pausing the compressor and watch the air temperature rise before cooling restarts.</p>
+     <label for="setting"><span id="parameter">Cooling pause</span> <output for="setting" id="value">45 min</output></label>
+     <input id="setting" type="range" min="0" max="120" step="5" value="45">
+     <div class="ends"><span>0</span><span id="maximum">120 min</span></div>
+     <p id="result" aria-live="polite"></p>
+    </div>
+    <div class="plot">
+     <div class="charttitle"><span id="measure">Room temperature (°C)</span><button id="reset">Reset</button></div>
+     <canvas id="chart" role="img" aria-label="Simulated room temperature"></canvas>
+     <div class="key"><span id="trace">Modelled temperature</span><span id="limit">Air limit</span></div>
+    </div>
+   </div>
+   <details><summary>Simulation assumptions</summary><p id="assumptions">These simplified examples illustrate a decision, not a recommendation for operating real equipment.</p></details>
+  </div>
+ </section>
+ <section id="about" class="block"><div class="wrap split">
+   <div><h2>About Mirrorform</h2><p>We’re an independent scientific machine learning company working to automate the engineering behind digital twins. Our first focus is industrial refrigeration and mine-site power systems.</p>
+   </div>
+   <div class="people"><article><h3>Matt Wiemann Sampson</h3><strong>Founder &amp; Chief Scientist</strong><p>Matt earned his PhD at Princeton University, where he studied how to uncover the rules governing physical systems from incomplete observations.</p></article>
+   </div>
+ </div></section>
+ <section class="block" id="contact"><div class="wrap"><h2>Explore a pilot.</h2><p>We’re looking for cold-storage and mine-site operators to test a twin against past operating decisions, without changing live controls.</p>
+ <a class="action" href="mailto:matt@mirrorform.ai">matt@mirrorform.ai <span aria-hidden="true">↗</span></a></div></section>
+</main>
+<footer class="wrap"><a class="brand" href="#top"><img src="assets/mirrorform.svg" width="585" height="100" alt="Mirrorform"></a><a href="#top">Back to top ↑</a></footer>
+</body></html>
