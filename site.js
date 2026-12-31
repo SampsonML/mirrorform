@@ -8,16 +8,6 @@ function menu(open){
 $('menu').onclick=()=>menu(!$('links').classList.contains('open'))
 $('links').onclick=()=>menu(false)
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&$('links').classList.contains('open')){menu(false);$('menu').focus()}})
-const video=document.querySelector('video')
-let paused=motion.matches
-function play(){video.play().catch(()=>{})}
-video.onplay=()=>{$('motion').textContent='Pause';$('motion').setAttribute('aria-label','Pause animation')}
-video.onpause=()=>{$('motion').textContent='Play';$('motion').setAttribute('aria-label','Play animation')}
-$('motion').onclick=()=>{paused=!video.paused;paused?video.pause():play()}
-new IntersectionObserver(([entry])=>{
- if(!entry.isIntersecting)video.pause()
- else if(!paused)play()
-}).observe(video)
 const tabs=[...document.querySelectorAll('[data-mode]')]
 let cold=true
 const input=$('setting'),canvas=$('chart'),c=canvas.getContext('2d')
@@ -83,5 +73,5 @@ if(!motion.matches){
   target.animate([{opacity:0,transform:'translateY(16px)'},{opacity:1,transform:'none'}],{duration:620,easing:'ease-out',delay:Number(target.dataset.delay)||0,fill:'backwards'})
   observer.unobserve(target)
  }),{threshold:.08})
- document.querySelectorAll('h1,.hero p,.hero .action,h2,.block p,article,.experiment,.orbit').forEach((el,i)=>{el.dataset.delay=(i%4)*65;observer.observe(el)})
+ document.querySelectorAll('h1,.hero p,.hero .action,h2,.block p,article,.experiment,.discovery').forEach((el,i)=>{el.dataset.delay=(i%4)*65;observer.observe(el)})
 }

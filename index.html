@@ -11,6 +11,7 @@
 <link rel="stylesheet" href="style.css">
 <script defer src="site.js"></script>
 <script defer src="systems.js"></script>
+<script defer src="discovery.js"></script>
 </head>
 <body id="top">
 <header class="wrap">
@@ -46,7 +47,16 @@
    <p>We’re developing software that builds a digital twin of each site from equipment specifications and operating records. The twin uses physics to predict what would happen under a different schedule.</p>
    <details><summary>How do you check a prediction?</summary><p>Set aside a real operating change, such as a compressor shutdown. Give the twin only what was known beforehand, then compare its predictions with the actual temperatures and restart power.</p></details>
    <details><summary>What if the sensors miss something?</summary><p>Two models can fit the same history yet disagree on a decision. Our goal is to flag that uncertainty and identify the measurement that would help, such as a temperature reading inside the stored goods.</p></details></div>
-   <figure class="orbit"><video muted loop playsinline preload="none" poster="assets/orbit.webp" aria-label="Copper trajectories tracing a Halvorsen attractor"><source src="assets/orbit.mp4" type="video/mp4"></video><button id="motion" aria-label="Play animation">Play</button></figure>
+   <figure class="discovery" data-ui aria-label="Cold room model discovery">
+    <div class="lab-title"><h3>Cold room temperature</h3><button id="play-model" aria-label="Pause model animation">Pause</button></div>
+    <div class="lab-caption">Simulated sensor data · 2 hours</div>
+    <canvas id="discovery-plot" role="img" aria-label="Fitting the first hour of temperature readings and predicting the second hour">The model fits one hour of simulated air temperatures and tests its predictions against the next hour.</canvas>
+    <div class="lab-key"><span>Sensor</span><span>Model</span><span>95% prediction band</span></div>
+    <div class="stages" role="group" aria-label="Model discovery stages">
+     <button>Observe</button><button>Learn</button><button>Predict</button><button>Validate</button>
+    </div>
+    <figcaption id="lab-note">The air warms when cooling pauses and cools when the compressor restarts.</figcaption>
+   </figure>
   </div>
  </section>
  <section id="applications" class="block">
