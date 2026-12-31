@@ -78,11 +78,10 @@ choose(false)
 new ResizeObserver(update).observe(canvas)
 document.fonts.ready.then(update)
 if(!motion.matches){
- const wave=document.querySelector('.pair path');wave.parentNode.append(wave.cloneNode(true))
  const observer=new IntersectionObserver(entries=>entries.forEach(({target,isIntersecting})=>{
   if(!isIntersecting)return
   target.animate([{opacity:0,transform:'translateY(16px)'},{opacity:1,transform:'none'}],{duration:620,easing:'ease-out',delay:Number(target.dataset.delay)||0,fill:'backwards'})
   observer.unobserve(target)
  }),{threshold:.08})
- document.querySelectorAll('h1,.hero p,.hero .action,.pair div,h2,.block p,article,.experiment,.orbit').forEach((el,i)=>{el.dataset.delay=(i%4)*65;observer.observe(el)})
+ document.querySelectorAll('h1,.hero p,.hero .action,h2,.block p,article,.experiment,.orbit').forEach((el,i)=>{el.dataset.delay=(i%4)*65;observer.observe(el)})
 }

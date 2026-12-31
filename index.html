@@ -10,6 +10,7 @@
 <link rel="preload" href="assets/space-grotesk.ttf" as="font" type="font/ttf" crossorigin>
 <link rel="stylesheet" href="style.css">
 <script defer src="site.js"></script>
+<script defer src="systems.js"></script>
 </head>
 <body id="top">
 <header class="wrap">
@@ -25,11 +26,18 @@
   <h1>Digital twins that learn.</h1>
   <p>We’re building software that uses physics and sensor data to predict how your equipment will respond to a change.</p>
   <a class="action" href="#applications">Explore the demo <span aria-hidden="true">↓</span></a>
-  <figure class="pair">
+  <figure class="pair" aria-label="Physical systems and their digital twins">
    <div><img src="assets/mine.webp" alt="Open-pit mine with solar arrays, battery containers, power lines and an ore crusher" width="836" height="712" fetchpriority="high"><span>Mine-site microgrid</span></div>
    <svg viewBox="0 0 180 64" aria-hidden="true"><path d="M3 32H34 C39 32 39 28 42 28 S47 39 50 39 S55 22 58 22 S63 46 66 46 S71 12 74 12 S79 56 82 56 S87 4 90 4 S95 56 98 56 S103 12 106 12 S111 46 114 46 S119 22 122 22 S127 39 130 39 S135 28 138 28 S141 32 146 32H177"/><circle cx="3" cy="32" r="3"/><circle cx="177" cy="32" r="3"/></svg>
    <div><img src="assets/mine-twin.webp" alt="Copper wireframe of the same mine showing how power reaches the crusher" width="836" height="712" fetchpriority="high"><span>Digital twin</span></div>
   </figure>
+  <div class="scene-controls" hidden role="group" aria-label="Hero animation">
+   <button class="pick" aria-label="Mine-site microgrid" aria-pressed="true"></button>
+   <button class="pick" aria-label="Industrial refrigeration" aria-pressed="false"></button>
+   <button class="pick" aria-label="AI data center" aria-pressed="false"></button>
+   <button class="pick" aria-label="Offshore wind farm" aria-pressed="false"></button>
+   <button id="run" aria-label="Pause slideshow"></button>
+  </div>
  </section>
  <section id="approach" class="block">
   <div class="wrap split">
