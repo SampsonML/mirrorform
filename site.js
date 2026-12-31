@@ -64,7 +64,7 @@ function update(){
 tabs.forEach(b=>b.onclick=()=>choose(b.dataset.mode==='cold'))
 $('reset').onclick=()=>choose(cold)
 input.oninput=update
-choose(false)
+choose(true)
 new ResizeObserver(update).observe(canvas)
 document.fonts.ready.then(update)
 if(!motion.matches){

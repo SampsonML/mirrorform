@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Mirrorform | Digital twins that learn</title>
-<meta name="description" content="Mirrorform is building software that learns how physical equipment behaves. Test operating decisions in a digital twin before changing a real system.">
+<meta name="description" content="Mirrorform is building software that learns how physical equipment behaves. Test an operating decision or an equipment change in a digital twin before you commit to it.">
 <meta name="theme-color" content="#101010">
 <link rel="icon" href="assets/symbol.svg">
 <link rel="preload" href="assets/space-grotesk.ttf" as="font" type="font/ttf" crossorigin>
@@ -28,13 +28,13 @@
   <p>We’re building software that uses physics and sensor data to predict how your equipment will respond to a change.</p>
   <a class="action" href="#applications">Explore the demo <span aria-hidden="true">↓</span></a>
   <figure class="pair" aria-label="Physical systems and their digital twins">
-   <div><img src="assets/mine.webp" alt="Open-pit mine with solar arrays, battery containers, power lines and an ore crusher" width="836" height="712" fetchpriority="high"><span>Mine-site microgrid</span></div>
+   <div><img src="assets/warehouse.webp" alt="Cutaway of a refrigerated warehouse with cooling fans, compressors and pallet racks" width="836" height="712" fetchpriority="high"><span>Industrial refrigeration</span></div>
    <svg viewBox="0 0 180 64" aria-hidden="true"><path d="M3 32H34 C39 32 39 28 42 28 S47 39 50 39 S55 22 58 22 S63 46 66 46 S71 12 74 12 S79 56 82 56 S87 4 90 4 S95 56 98 56 S103 12 106 12 S111 46 114 46 S119 22 122 22 S127 39 130 39 S135 28 138 28 S141 32 146 32H177"/><circle cx="3" cy="32" r="3"/><circle cx="177" cy="32" r="3"/></svg>
-   <div><img src="assets/mine-twin.webp" alt="Copper wireframe of the same mine showing how power reaches the crusher" width="836" height="712" fetchpriority="high"><span>Digital twin</span></div>
+   <div><img src="assets/warehouse-twin.webp" alt="Copper wireframe of the same warehouse illustrating cold air circulation" width="836" height="712" fetchpriority="high"><span>Digital twin</span></div>
   </figure>
   <div class="scene-controls" hidden role="group" aria-label="Hero animation">
-   <button class="pick" aria-label="Mine-site microgrid" aria-pressed="true"></button>
-   <button class="pick" aria-label="Industrial refrigeration" aria-pressed="false"></button>
+   <button class="pick" aria-label="Industrial refrigeration" aria-pressed="true"></button>
+   <button class="pick" aria-label="Mine-site microgrid" aria-pressed="false"></button>
    <button class="pick" aria-label="AI data center" aria-pressed="false"></button>
    <button class="pick" aria-label="Offshore wind farm" aria-pressed="false"></button>
    <button id="run" aria-label="Pause slideshow"></button>
@@ -44,7 +44,7 @@
   <div class="wrap split">
    <div><h2>From sensor data<br>to a working model.</h2>
    <p>Two cold rooms can have the same compressor and warm up at different rates. Insulation, inventory and door traffic all matter.</p>
-   <p>We’re developing software that builds a digital twin of each site from equipment specifications and operating records. The twin uses physics to predict what would happen under a different schedule.</p>
+   <p>We’re developing software that builds a digital twin of each site from equipment specifications and operating records. The twin uses physics to predict what would happen under a different schedule, or after a change to the site itself, such as adding a compressor or extending a cold room.</p>
    <details><summary>How do you check a prediction?</summary><p>Set aside a real operating change, such as a compressor shutdown. Give the twin only what was known beforehand, then compare its predictions with the actual temperatures and restart power.</p></details>
    <details><summary>What if the sensors miss something?</summary><p>Two models can fit the same history yet disagree on a decision. Our goal is to flag that uncertainty and identify the measurement that would help, such as a temperature reading inside the stored goods.</p></details></div>
    <figure class="discovery" data-ui aria-label="Cold room model discovery">
@@ -64,8 +64,8 @@
    <h2>Try a change in software.</h2>
    <p>Choose a system and adjust one operating decision. These examples use simulated data, not measurements from a customer site.</p>
    <div class="choices" role="group" aria-label="Choose an application">
-    <button aria-pressed="true" data-mode="mine">Mine-site microgrids</button>
-    <button aria-pressed="false" data-mode="cold">Industrial refrigeration</button>
+    <button aria-pressed="true" data-mode="cold">Industrial refrigeration</button>
+    <button aria-pressed="false" data-mode="mine">Mine-site microgrids</button>
    </div>
    <div class="experiment" data-ui>
     <div class="settings">

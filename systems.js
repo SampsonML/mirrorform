@@ -4,13 +4,13 @@
  const wave=frame.querySelector('svg'),physical=left.querySelector('img'),mesh=right.querySelector('img')
  const reduce=matchMedia('(prefers-reduced-motion: reduce)')
  const systems=[
-  ['mine','Power flow','Open-pit mine with a solar array, battery storage and an ore crusher',[
-   'M240 472L406 547L517 490L516 444L423 396L314 345L220 284L220 144',
-   'M623 366L520 411L423 362L317 313L244 259L244 150']],
   ['warehouse','Cold air circulation','Cutaway of a refrigerated warehouse with cooling fans, compressors and pallet racks',[
    'M369 170 C436 135 528 204 650 258 S687 407 612 436 C537 465 558 330 498 295',
    'M400 159 C468 126 584 198 686 243 S723 430 640 459 C562 490 522 356 473 321',
    'M347 180 C428 154 496 217 596 268 S637 390 596 403']],
+  ['mine','Power flow','Open-pit mine with a solar array, battery storage and an ore crusher',[
+   'M240 472L406 547L517 490L516 444L423 396L314 345L220 284L220 144',
+   'M623 366L520 411L423 362L317 313L244 259L244 150']],
   ['datacenter','Coolant flow','AI data center with server aisles and overhead cooling pipes',[
    'M101 343 V249 Q101 237 116 232 L287 170 L723 283 Q740 287 740 301 V391',
    'M721 401 V315 Q721 300 706 296 L287 188 L128 244 Q114 250 114 263 V344',
@@ -129,8 +129,8 @@
  // Register the left edge, near corner, and right edge of each tabletop.
  // Each anchor gives x, upper silhouette, and bottom elevation in source pixels.
  const anchors=[
-  [[18,269,470],[215,132,579],[423,55,681],[625,79,577],[817,233,472]],
   [[11,336,373],[218,163,498],[421,103,617],[627,173,538],[825,428,458]],
+  [[18,269,470],[215,132,579],[423,55,681],[625,79,577],[817,233,472]],
   [[18,394,419],[258,155,519],[494,133,614],[656,179,506],[816,379,401]],
   [[57,389,495],[241,319,589],[419,300,681],[599,324,594],[780,384,500]]
  ]
