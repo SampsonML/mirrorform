@@ -98,7 +98,7 @@
   const [,effect,description,lines]=systems[i]
   physical.src=clone.src=files[i][0].src;mesh.src=files[i][1].src
   turn(0);showWind()
-  physical.alt=description;mesh.alt='Copper wireframe of the same system illustrating '+effect.toLowerCase()
+  physical.alt=description;mesh.alt='Wireframe of the same system illustrating '+effect.toLowerCase()
   left.querySelector('span').textContent=buttons[i].getAttribute('aria-label')
   right.querySelector('span').textContent='Digital twin · '+effect.toLowerCase()
   buttons.forEach((b,j)=>b.setAttribute('aria-pressed',i===j))
