@@ -127,6 +127,7 @@ footer .brand img{width:150px}
 .pair span{line-height:20px;display:flex;justify-content:center;align-items:center;min-height:40px;margin-top:4px}
 .pair>svg{margin-top:-44px}
 .pair .overlay{position:absolute;inset:0 0 auto;width:100%;height:auto;pointer-events:none}
+.pair .overlay[hidden]{display:none}
 .flow{fill:none;stroke:#ffe0b4;stroke-width:3.8;stroke-linecap:round;stroke-linejoin:round}
 .flow .trace{stroke:#ffbb72;stroke-width:2.5;opacity:.48}
 .flow .moving{stroke-dasharray:8 20;animation:travel 3s linear infinite}

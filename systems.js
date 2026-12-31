@@ -28,10 +28,76 @@
  let intro=!paused,transition=null,queued=null
  const hold=2600,duration=2520
  const ease=x=>{x=Math.max(0,Math.min(1,x));return x*x*(3-2*x)}
+ // Separate the original blades from the towers once, in artwork coordinates.
+ const windIndex=systems.findIndex(([name])=>name==='wind')
+ const rotors=[
+  [[306,175,163,414,11,8],[488,182,414,570,7,5],[650,225,570,732,7,5]],
+  [[297,175,151,406,11,8],[482,182,406,565,7,5],[645,225,565,730,7,5]]
+ ]
+ const periods=[6100,5250,5650]
+ const surface=(w=836,h=712)=>{
+  const c=document.createElement('canvas');c.width=w;c.height=h
+  return c
+ }
+ function turbineLayer(image,side){
+  const base=surface(),baseCtx=base.getContext('2d')
+  baseCtx.drawImage(image,0,0)
+  const blades=rotors[side].map(([x,y,a,b,r,half])=>{
+   const bottom=y+(r===11?94:54)
+   const sprite=surface(b-a,bottom),ctx=sprite.getContext('2d')
+   ctx.drawImage(image,-a,0)
+   baseCtx.clearRect(a,0,b-a,bottom)
+   for(let row=y+r;row<bottom;row++){
+    const width=half+Math.min(10,Math.floor((row-y-r)*.48))
+    ctx.clearRect(x-a-width,row,2*width,1)
+    baseCtx.drawImage(image,x-width,row,width*2,1,x-width,row,width*2,1)
+   }
+   baseCtx.drawImage(image,x-half,y+r+4,half*2,2,x-half,y+2,half*2,r-2)
+   return {sprite,x,y,a}
+  })
+  const layer=surface(),ctx=layer.getContext('2d')
+  layer.className='overlay';layer.setAttribute('aria-hidden','true')
+  return {layer,draw(ms){
+   ctx.clearRect(0,0,836,712);ctx.drawImage(base,0,0)
+   for(let i=2;i>=0;i--){
+    const {sprite,x,y,a}=blades[i]
+    ctx.save();ctx.translate(x,y)
+    ctx.rotate(2*Math.PI*(ms%periods[i])/periods[i])
+    ctx.drawImage(sprite,a-x,-y);ctx.restore()
+   }
+  }}
+ }
+ let wind=null,rotorTime=0
+ const copy=surface(),copyCtx=copy.getContext('2d')
+ copy.className='overlay';copy.setAttribute('aria-hidden','true')
+ function turn(dt){
+  if(current!==windIndex&&transition?.to!==windIndex)return
+  if(!ready(windIndex))return
+  if(!wind){
+   wind=files[windIndex].map(turbineLayer)
+   physical.after(wind[0].layer);mesh.after(wind[1].layer);clone.after(copy)
+   showWind()
+  }
+  rotorTime+=dt
+  wind.forEach(w=>w.draw(rotorTime))
+  if(current===windIndex){
+   copyCtx.clearRect(0,0,836,712);copyCtx.drawImage(wind[0].layer,0,0)
+  }
+ }
+ function showWind(){
+  if(!wind)return
+  const on=current===windIndex&&!reduce.matches
+  for(const el of [physical,mesh,clone])el.style.opacity=on?'0':''
+  for(const el of [wind[0].layer,wind[1].layer,copy])el.hidden=!on
+ }
+ files[windIndex].forEach(img=>img.addEventListener('load',()=>{
+  if(current===windIndex){turn(0);showWind();opening(intro?elapsed:2800)}
+ }))
  function scene(i){
   current=i
   const [,effect,description,lines]=systems[i]
   physical.src=clone.src=files[i][0].src;mesh.src=files[i][1].src
+  turn(0);showWind()
   physical.alt=description;mesh.alt='Copper wireframe of the same system illustrating '+effect.toLowerCase()
   left.querySelector('span').textContent=buttons[i].getAttribute('aria-label')
   right.querySelector('span').textContent='Digital twin · '+effect.toLowerCase()
@@ -52,6 +118,10 @@
   right.style.opacity=ease((t-540)/250)
   clone.style.clipPath='inset(0 0 0 '+reveal*100+'%)'
   mesh.style.clipPath='inset(0 '+(1-reveal)*100+'% 0 0)'
+  if(wind){
+   copy.style.clipPath=clone.style.clipPath
+   wind[1].layer.style.clipPath=mesh.style.clipPath
+  }
   flow.style.opacity=ease((t-2030)/580)
   wave.style.opacity=ease((t-1870)/550)
   frame.querySelectorAll('span').forEach(el=>el.style.opacity=ease((t-1680)/650))
@@ -98,6 +168,7 @@
   if(physical.style.visibility!=='hidden'){
    layers[0].hidden=false
    physical.style.visibility='hidden'
+   if(wind)wind[0].layer.hidden=true
   }
   const fields=[mapping(from,to),mapping(to,from)]
   layers.forEach((canvas,side)=>{
@@ -116,7 +187,9 @@
      const scale=1/(1+m.scale*p)
      const sy=m.base-(m.base+m.dy*p)*scale
      ctx.globalAlpha=weight
-     ctx.drawImage(files[j?to:from][side],sx,0,sw,712,x,sy*h/712,1,h*scale)
+     const idx=j?to:from
+     const source=idx===windIndex&&wind?wind[side].layer:files[idx][side]
+     ctx.drawImage(source,sx,0,sw,712,x,sy*h/712,1,h*scale)
     }
    }
    ctx.globalAlpha=1
@@ -138,6 +211,7 @@
  function tick(time){
   const dt=last?Math.min(90,time-last):0
   last=time
+  turn(dt)
   if(transition){
    transition.ms+=dt
    if(transition.ms>=duration)finish(transition.to,true)
