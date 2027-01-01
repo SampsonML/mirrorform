@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Live demo | Mirrorform</title>
+<meta name="description" content="Ask a Mirrorform digital twin of a simulated cold store about shutdowns, outages and equipment changes. A recorded demo on simulated data.">
+<meta name="theme-color" content="#101215">
+<link rel="icon" href="../assets/symbol.svg?v=ice" type="image/svg+xml">
+<link rel="icon" href="../assets/favicon-32.png?v=ice" type="image/png" sizes="32x32">
+<link rel="apple-touch-icon" href="../assets/apple-touch-icon.png?v=ice">
+<link rel="preload" href="../assets/space-grotesk.ttf" as="font" type="font/ttf" crossorigin>
+<link rel="stylesheet" href="../style.css">
+<link rel="stylesheet" href="demo.css">
+<script defer src="demo.js"></script>
+</head>
+<body id="top">
+<header class="wrap">
+ <a href="../" class="brand"><img src="../assets/mirrorform.svg" alt="Mirrorform home" width="585" height="100"></a>
+ <button id="menu" aria-expanded="false" aria-controls="links">Menu</button>
+ <nav id="links" aria-label="Primary">
+ <a href="../#approach">How it works</a><a href="../#applications">Applications</a><a href="./" aria-current="page">Live demo</a><a href="../#about">About</a>
+ <a class="contact" href="../#contact">Get in touch <span aria-hidden="true">↗</span></a>
+ </nav>
+</header>
+<main class="wrap demo">
+ <div class="intro">
+  <h1>Ask the twin.</h1>
+  <p>A recorded session with Mirrorform’s digital twin of a cold store. Pick a question and the twin runs its tools, then answers in plain language with the numbers it computed.</p>
+  <p class="sim">Simulated data: a fictional 100,000 sq ft Dallas–Fort Worth cold store with real ERCOT prices and NOAA weather. Not a customer site.</p>
+ </div>
+ <div class="console">
+  <section class="chat" aria-label="Conversation">
+   <div id="log" aria-live="polite"></div>
+   <div class="ask">
+    <div id="chips" role="group" aria-label="Suggested questions"></div>
+    <form id="form" autocomplete="off">
+     <label class="vh" for="q">Ask a question</label>
+     <input id="q" placeholder="Ask about shutdowns, outages or equipment…" maxlength="200">
+     <button type="submit">Ask <span aria-hidden="true">→</span></button>
+    </form>
+   </div>
+  </section>
+  <section class="view" aria-label="Twin results">
+   <h2 id="ctitle">Freezer air</h2>
+   <div id="key"></div>
+   <div class="plot"><canvas id="plot" role="img" aria-label="Freezer air temperature forecast"></canvas><div id="tip" class="tip" hidden></div></div>
+   <div id="pricebox"><p class="small">ERCOT real-time price, North Texas ($/MWh)</p><canvas id="price" role="img" aria-label="Electricity price for the day"></canvas></div>
+   <p class="small">Shaded bands show the twin’s likely range; the line is its best estimate. The dashed line is the −5 °F freezer air alarm.</p>
+   <div id="cards" class="cards" aria-live="polite"></div>
+  </section>
+ </div>
+ <p class="foot small">These are recorded answers. Every number was computed by the Mirrorform twin on simulated data; a planned version will let Claude or an open-weight model ask the twin live. The twin only reads and forecasts: it never changes equipment settings.</p>
+</main>
+<footer class="wrap"><a class="brand" href="../"><img src="../assets/mirrorform.svg" width="585" height="100" alt="Mirrorform home"></a><a href="#top">Back to top ↑</a></footer>
+</body></html>

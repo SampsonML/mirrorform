@@ -1,0 +1,57 @@
+.demo{padding:clamp(28px,4vw,56px) 0 clamp(60px,7vw,110px)}
+.intro{max-width:760px}
+.intro h1{font-size:clamp(44px,5vw,76px)}
+.intro p{margin-top:16px}
+.sim{font-size:14px!important;color:var(--accent)!important}
+.small{font-size:13px;color:var(--muted);line-height:1.45;margin-top:10px;font-family:"Helvetica Neue",Arial,sans-serif}
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+.console{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:clamp(16px,2vw,28px);margin-top:clamp(26px,3vw,40px);align-items:start}
+.chat,.view{background:var(--dark);border-radius:12px;padding:clamp(16px,1.8vw,26px);min-width:0}
+.chat{display:flex;flex-direction:column;height:min(78vh,760px)}
+#log{flex:1;overflow-y:auto;padding-right:6px;scrollbar-width:thin}
+.msg{margin-bottom:18px}
+.msg p{margin-top:8px;font-size:16px;line-height:1.5;color:#dde4e8}
+.who{font-size:13px;font-weight:600;color:var(--muted)}
+.user .q{margin-top:6px;margin-left:auto;max-width:88%;width:fit-content;background:#24414f;color:var(--paper);padding:10px 14px;border-radius:12px 12px 2px 12px;font-size:16px;line-height:1.4;font-family:"Helvetica Neue",Arial,sans-serif}
+.user .who{text-align:right}
+.tool{margin-top:8px;font-size:13px;background:#101316;border-radius:8px}
+.tool summary{padding:8px 11px;color:var(--accent);list-style:none;display:flex;gap:6px;align-items:center;justify-content:flex-start;font-weight:500;font-size:13px}
+.tool summary:after,.tool[open] summary:after{content:none}
+.tool summary::-webkit-details-marker{display:none}
+.tool summary:before{content:'▸';transition:transform .2s}
+.tool[open] summary:before{transform:rotate(90deg)}
+.tool code{font-family:ui-monospace,Menlo,monospace;font-size:12.5px}
+.tool pre{margin:0;padding:0 11px 11px;white-space:pre-wrap;word-break:break-word;color:#c4ccd2;font:12px/1.5 ui-monospace,Menlo,monospace;max-height:260px;overflow:auto}
+.running{color:var(--muted);font-size:14px;margin-top:8px}
+.warn{margin-top:10px;border-left:3px solid var(--accent);padding:6px 0 6px 11px;font-size:14px!important;color:#c9d6dd!important}
+.warn b{color:var(--accent);font-weight:600}
+.ask{border-top:1px solid #2b3137;padding-top:14px;margin-top:8px}
+#chips{display:flex;flex-wrap:wrap;gap:8px}
+#chips button{font-size:14px;padding:9px 12px;border-radius:999px;background:#22272d;color:var(--paper);min-height:40px}
+#chips button:hover{background:#24414f;color:var(--paper)}
+#chips button[aria-pressed=true]{background:var(--accent);color:var(--bg)}
+#form{display:flex;gap:8px;margin-top:12px}
+#q{flex:1;min-width:0;font:16px "Helvetica Neue",Arial,sans-serif;color:var(--paper);background:#101316;border:1px solid #343a40;border-radius:8px;padding:11px 12px}
+#q:focus{border-color:var(--accent);outline:none}
+#form button{padding:0 16px;border-radius:8px;background:var(--paper);color:var(--bg);font-weight:600;min-height:44px}
+#form button:hover{background:var(--accent)}
+.view{position:sticky;top:16px}
+.view h2{font-size:clamp(20px,1.7vw,26px);letter-spacing:-.035em}
+#key{display:flex;align-items:center;justify-content:flex-start;flex-wrap:wrap;gap:6px 18px;margin-top:10px;font-size:14px;color:#cfd7dc}
+#key span{display:flex;align-items:center;gap:7px}
+#key i{display:inline-block;width:18px;height:10px;border-radius:2px;border-top:2px solid}
+.plot{position:relative;margin-top:10px}
+#plot{display:block;width:100%;height:clamp(230px,26vw,330px)}
+#price{display:block;width:100%;height:64px;margin-top:4px}
+#pricebox .small{margin-top:6px}
+.tip{position:absolute;pointer-events:none;background:#0b0d0f;border:1px solid #343a40;border-radius:6px;padding:7px 9px;font-size:12.5px;line-height:1.45;white-space:nowrap;z-index:2;font-family:"Helvetica Neue",Arial,sans-serif}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:10px;margin-top:16px}
+.card{background:#101316;border-radius:10px;padding:12px 14px}
+.card .lab{font-size:13px;color:var(--muted)}
+.card .v{display:flex;align-items:center;gap:7px;margin-top:5px;font-weight:600;font-size:17px}
+.card .d{font-size:13.5px;color:#cfd7dc;margin-top:4px;line-height:1.4;font-family:"Helvetica Neue",Arial,sans-serif}
+.ok .v{color:var(--accent)}.bad .v{color:#f2937a}
+.foot{max-width:860px;margin-top:22px}
+@media(max-width:920px){.console{grid-template-columns:1fr}.view{position:static;order:-1}.chat{height:auto;max-height:none}#log{max-height:60vh}}
+@media(max-width:700px){#chips button{font-size:13.5px}.msg p{font-size:15.5px}}
+@media(prefers-reduced-motion:reduce){.tool summary:before{transition:none}}
