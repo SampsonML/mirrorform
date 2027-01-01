@@ -4,7 +4,7 @@ const C={base:'#8d9aa7',plan:'#a8dcf0',alt:'#5aa6c4',risk:'#f2937a'}
 const SHADE={cool:'rgba(90,166,196,.14)',risk:'rgba(242,147,122,.11)',info:'rgba(154,166,176,.09)'}
 const SITES=[
  {id:'cold-store',name:'Cold store',place:'Dallas–Fort Worth, TX',icon:'<path d="M12 2v20M3.3 7l17.4 10M3.3 17L20.7 7M9 4l3 3 3-3M9 20l3-3 3 3"/>'},
- {id:'mine',name:'Mine site',place:'Pilbara, WA',icon:'<path d="M2 20l6-9 4 5 3-4 7 8z"/><circle cx="17" cy="5" r="2.2"/><path d="M17 .8v1M21.2 5h-1M12.8 5h1"/>'}
+ {id:'mine',name:'Mine site microgrid',place:'Pilbara, WA',icon:'<path d="M2 20l6-9 4 5 3-4 7 8z"/><circle cx="17" cy="5" r="2.2"/><path d="M17 .8v1M21.2 5h-1M12.8 5h1"/>'}
 ]
 const WORDS={
  'peak-shutdown':['switch','3','7','spike','afternoon','turn off'],
