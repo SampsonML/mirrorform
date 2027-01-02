@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Mirrorform | Digital twins that learn</title>
-<meta name="description" content="Mirrorform is building software that learns how physical equipment behaves. Test an operating decision or an equipment change in a digital twin before you commit to it.">
+<meta name="description" content="Mirrorform is building software that learns how physical equipment behaves. Test an operating decision or an equipment change in a digital twin before you commit to it. Local by design: it runs on your own hardware, with no cloud.">
 <meta name="theme-color" content="#101215">
 <link rel="icon" href="assets/symbol.svg?v=ice" type="image/svg+xml">
 <link rel="icon" href="assets/favicon-32.png?v=ice" type="image/png" sizes="32x32">
@@ -20,14 +20,14 @@
  <a href="#top" class="brand"><img src="assets/mirrorform.svg" alt="Mirrorform" width="585" height="100"></a>
  <button id="menu" aria-expanded="false" aria-controls="links">Menu</button>
  <nav id="links" aria-label="Primary">
- <a href="#approach">How it works</a><a href="#applications">Applications</a><a href="demo/">Live demo</a><a href="#about">About</a>
+ <a href="#local">No cloud</a><a href="#approach">How it works</a><a href="#applications">Applications</a><a href="demo/">Live demo</a><a href="#about">About</a>
  <a class="contact" href="#contact">Get in touch <span aria-hidden="true">↗</span></a>
  </nav>
 </header>
 <main>
  <section class="hero wrap">
   <h1>Digital twins that learn.</h1>
-  <p>We’re building software that uses physics and sensor data to predict how your equipment will respond to a change.</p>
+  <p>We’re building software that uses physics and sensor data to predict how your equipment will respond to a change. It runs on your own hardware, with no cloud.</p>
   <div class="actions"><a class="action" href="demo/">Try the live demo <span aria-hidden="true">→</span></a><a class="action ghost" href="#applications">Explore the simulator <span aria-hidden="true">↓</span></a></div>
   <figure class="pair" aria-label="Physical systems and their digital twins">
    <div><img src="assets/warehouse.webp" alt="Cutaway of a refrigerated warehouse with cooling fans, compressors and pallet racks" width="836" height="712" fetchpriority="high"><span>Industrial refrigeration</span></div>
@@ -40,6 +40,17 @@
    <button class="pick" aria-label="AI data center" aria-pressed="false"></button>
    <button class="pick" aria-label="Offshore wind farm" aria-pressed="false"></button>
    <button id="run" aria-label="Pause slideshow"></button>
+  </div>
+ </section>
+ <section id="local" class="block local">
+  <div class="wrap">
+   <div class="lhead"><h2>Local by design.<br>Your data stays on site.</h2>
+   <p>We’re building Mirrorform to run entirely on hardware you control, at the site or in your own data center. No cloud service is involved: not for the twin, and not for the AI assistant.</p></div>
+   <ul class="points">
+    <li><h3>The twin runs on site</h3><p>Calibration, forecasts and plan searches run on a local server. Sensor histories, equipment records and energy bills stay on your network.</p></li>
+    <li><h3>A local language model</h3><p>Ask questions in plain English. The assistant is an open-weight model running on the same hardware, not a cloud AI service, so your questions stay private too.</p></li>
+    <li><h3>Read-only and offline</h3><p>The twin reads logs and makes forecasts; it never changes an equipment setting. It is designed to work without an internet connection, and it sends nothing back to us.</p></li>
+   </ul>
   </div>
  </section>
  <section id="approach" class="block">

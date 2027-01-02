@@ -169,3 +169,13 @@ footer .brand img{width:150px}
 #reset{color:var(--accent);text-decoration:none;border:1px solid rgba(168,220,240,.25);border-radius:2px;padding:5px 9px}
 #reset:hover{color:var(--bg);background:var(--accent)}
 .experiment :focus-visible{outline-color:var(--accent)}
+
+/* Local by design */
+.local{background:#0b1216;border-block:1px solid rgba(168,220,240,.12);background-image:radial-gradient(900px 420px at 85% 0,rgba(90,166,196,.14),transparent 70%)}
+.lhead{display:grid;grid-template-columns:1.25fr 1fr;gap:7%;align-items:end}
+.lhead p{font-size:clamp(17px,1.35vw,20px);line-height:1.5;color:#dde3e7}
+.points{list-style:none;margin:clamp(40px,5vw,70px) 0 0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.points li{position:relative;padding:26px 24px 28px;background:#080b0e;border:1px solid rgba(168,220,240,.14);border-radius:3px;background-image:linear-gradient(var(--accent),var(--accent)),linear-gradient(var(--accent),var(--accent)),linear-gradient(var(--accent),var(--accent)),linear-gradient(var(--accent),var(--accent));background-size:12px 1px,1px 12px,12px 1px,1px 12px;background-repeat:no-repeat;background-position:0 0,0 0,100% 100%,100% 100%}
+.points h3{font-size:clamp(20px,1.6vw,24px);color:var(--accent)}
+.points p{margin-top:12px;font-size:16px;line-height:1.5;color:#c9d1d7}
+@media(max-width:920px){.lhead{grid-template-columns:1fr;gap:18px}.points{grid-template-columns:1fr}}
