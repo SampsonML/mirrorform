@@ -33,7 +33,7 @@
     <p class="crumb" id="place">&nbsp;</p>
     <h1 id="sitename">Live demo</h1>
    </div>
-   <p class="status"><i aria-hidden="true"></i>Recorded demo · simulated data</p>
+   <div class="topr"><button type="button" class="record" id="record">Track record</button><p class="status"><i aria-hidden="true"></i>Recorded demo · simulated data</p></div>
   </header>
   <p class="question" id="qtitle"></p>
 
@@ -44,6 +44,8 @@
     <h2 id="ctitle">Loading…</h2>
     <div id="key" class="legend"></div>
    </div>
+   <div id="explore" class="explore" hidden></div>
+   <ul id="tests" class="tests" hidden></ul>
    <div class="plot"><canvas id="plot" role="img" aria-label="Forecast chart"></canvas><div id="tip" class="tip" hidden></div></div>
    <div id="minibox" class="minibox"><div class="mhead"><p id="minititle"></p><div id="minikey" class="legend small"></div></div><canvas id="mini" role="img" aria-label="Supporting chart"></canvas></div>
    <p class="note">Shaded bands show the twin’s likely range (5th to 95th percentile); the line is its best estimate.</p>

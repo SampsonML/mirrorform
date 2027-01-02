@@ -17,7 +17,8 @@ const WORDS={
  'cheapest-safe':['cheapest','cheap','best plan','save','saving','money'],
  'third-compressor':['compressor','booster','third'],
  'ride-through':['power fail','power cut','how long','ride','last','blackout','without power'],
- 'how-sure':['sure','confident','certain','uncertain','trust','accurate','probe'],
+ 'how-sure':['sure','confident','certain','uncertain','trust','probe'],
+ 'track-record':['track record','accurate','accuracy','tested','validated','how good','evidence','proof','never saw'],
  'planned-outage':['utility','planned','known','8 hour','8-hour','warned','scheduled'],
  'generator':['generator','backup','diesel','24'],
  'cloud-bank':['cloud','overcast','sun','solar drop','midday','shade'],
@@ -25,7 +26,8 @@ const WORDS={
  'battery-or-solar':['bigger battery','more solar','invest','payback','buy','expand','pay for','worth'],
  'generator-trip':['trip','fails','generator fail','breakdown','critical','week'],
  'battery-maintenance':['maintenance','battery out','battery down','service','48'],
- 'mine-how-sure':['sure','confident','certain','uncertain','trust','accurate']
+ 'mine-how-sure':['sure','confident','certain','uncertain','trust'],
+ 'mine-track-record':['track record','accurate','accuracy','tested','validated','how good','evidence','proof','never saw']
 }
 const data={}
 let site,cur,busy=false,anim=0
@@ -121,8 +123,9 @@ function count(node,text){
  requestAnimationFrame(step)
  setTimeout(()=>{node.textContent=text},900) // final value even where animation frames don't run
 }
-function show(s,animate){
+function show(s,animate,keep){
  cur=s;hash(s.id)
+ if(!keep)explore(s)
  $('qtitle').textContent=s.question
  $('kpis').replaceChildren(...s.kpis.map(k=>{
   const money=k.k!=='verdict'&&/\$/.test(k.value)
@@ -132,18 +135,76 @@ function show(s,animate){
   animate?count(v,k.value):(v.textContent=k.value);return t}))
  const ch=s.chart
  $('ctitle').textContent=m(ch.title)
- $('key').replaceChildren(...legend(ch.series,true))
+ const tests=!!s.tests
+ $('tests').hidden=!tests;document.querySelector('.plot').hidden=tests;document.querySelector('.chartpanel .note').hidden=tests
+ if(tests){$('tip').hidden=true;$('key').replaceChildren(...testKey());$('tests').replaceChildren(...s.tests.map(testRow))}
+ else $('key').replaceChildren(...legend(ch.series,true))
  $('cards').replaceChildren(...s.verdicts.map(v=>{
   const c=el('div','card'+(v.safe===true?' ok':v.safe===false?' bad':''))
   c.append(el('div','lab',v.label))
   if(v.safe!=null)c.append(el('div','st',v.safe?'✓ Safe':'! Not safe'))
   c.append(el('div','d',m(v.detail)));return c}),...s.warnings.map(w=>{const c=el('div','card seen');c.append(el('div','lab','What the twin hasn’t seen'),el('div','d',m(w)));return c}))
- const mi=ch.mini
+ const mi=!tests&&ch.mini
  $('minibox').hidden=!mi
  if(mi){$('minititle').textContent=mi.title;$('minikey').replaceChildren(...(mi.series.length>1?legend(mi.series):[]))}
  cancelAnimationFrame(anim)
  if(animate&&!still.matches){const t0=performance.now();const f=t=>{const p=Math.min((t-t0)/800,1);draw(1-Math.pow(1-p,3));if(p<1)anim=requestAnimationFrame(f)};anim=requestAnimationFrame(f);setTimeout(()=>{if(cur===s){cancelAnimationFrame(anim);draw(1)}},1000)}else draw(1)
 }
+// track record: one row per held-out test, the twin's range against what the simulated site did
+function testKey(){
+ return[['rng','Twin’s range'],['mid','Twin’s estimate'],['act','Simulated site']].map(([c,t])=>{const k=el('span','tk'),i=el('i',c);k.append(i,document.createTextNode(t));return k})
+}
+function testRow(r){
+ const li=el('li','test '+(r.ok===true?'ok':r.ok===false?'miss':'info'))
+ const a=el('div','tl');a.append(el('b',null,m(r.label)),el('span',null,m(r.detail)))
+ li.append(a)
+ const nums=[r.lo,r.mid,r.hi,r.actual].filter(v=>v!=null)
+ const bar=el('div','tbar')
+ if(nums.length>1){
+  const lo=Math.min(...nums),hi=Math.max(...nums),pad=(hi-lo||Math.abs(hi)*.05||1)*.45,a0=lo-pad,a1=hi+pad,P=v=>((v-a0)/(a1-a0)*100).toFixed(2)+'%'
+  if(r.lo!=null&&r.hi!=null&&r.hi>r.lo){const g=el('i','rng');g.style.left=P(r.lo);g.style.width='calc('+P(r.hi)+' - '+P(r.lo)+')';bar.append(g)}
+  if(r.mid!=null){const g=el('i','mid');g.style.left=P(r.mid);bar.append(g)}
+  if(r.actual!=null){const g=el('i','act');g.style.left=P(r.actual);bar.append(g)}
+  bar.setAttribute('role','img');bar.setAttribute('aria-label',m('Twin '+r.twin+'; simulated site '+r.site))
+ }else bar.classList.add('empty')
+ li.append(bar)
+ const v=el('div','tv')
+ v.append(el('span',null,m('Twin '+r.twin)),el('span',null,m('Site '+r.site)),el('em',null,(r.ok===true?'✓ ':r.ok===false?'✗ ':'· ')+m(r.result)))
+ li.append(v);return li
+}
+
+// explorer: sliders over answers the twin computed in advance (data/<site>-explore.json)
+const grids={}
+let exSrc=null
+async function explore(s){
+ const box=$('explore');exSrc=s.explore?s:null
+ if(!s.explore){box.hidden=true;box.replaceChildren();return}
+ const id=site
+ try{if(!grids[id])grids[id]=await fetch('data/'+id+'-explore.json').then(r=>{if(!r.ok)throw r;return r.json()})}catch(e){box.hidden=true;return}
+ if(exSrc!==s)return
+ const G=grids[id][s.explore.grid],pos=s.explore.at.slice()
+ const head=el('div','exhead');head.append(el('b',null,'Try other settings'),el('span',null,m(G.note)))
+ const back=el('button','exback','Back to the answer');back.type='button';back.hidden=true
+ const rows=G.controls.map((c,i)=>{
+  const w=el('label','exrow'),inp=el('input'),o=el('output',null,m(c.text[pos[i]]))
+  inp.type='range';inp.min=0;inp.max=c.text.length-1;inp.step=1;inp.value=pos[i];inp.setAttribute('aria-valuetext',c.text[pos[i]])
+  inp.oninput=()=>{pos[i]=+inp.value;o.textContent=m(c.text[pos[i]]);inp.setAttribute('aria-valuetext',c.text[pos[i]]);pick()}
+  w.append(el('span',null,c.label),inp,o);return w})
+ back.onclick=()=>{s.explore.at.forEach((v,i)=>{pos[i]=v;const inp=rows[i].querySelector('input');inp.value=v;rows[i].querySelector('output').textContent=m(G.controls[i].text[v])});pick()}
+ const foot=el('div','exfoot');foot.append(back)
+ box.replaceChildren(head,el('div','exrows'),foot);box.querySelector('.exrows').append(...rows);box.hidden=false
+ function pick(){
+  const same=pos.every((v,i)=>v===s.explore.at[i]);back.hidden=same
+  if(same){show(s,false,true);return}
+  let k=0;G.controls.forEach((c,i)=>{k=k*c.text.length+pos[i]})
+  const p=G.plans[k],old=s.chart.series.at(-1)
+  const ser={...p.series,t:p.series.t||G.t}
+  const vs=s.verdicts.slice(),vi=Math.max(0,vs.findIndex(v=>v.label===old.label));vs[vi]=p.verdict
+  show({...s,kpis:p.kpis,verdicts:vs,chart:{...s.chart,series:[...s.chart.series.slice(0,-1),ser],shade:p.shade,limit:p.limit||s.chart.limit}},false,true)
+ }
+}
+$('record').onclick=()=>{const s=site&&data[site].scenarios.find(x=>x.tests);if(s)ask(s.id)}
+
 function legend(series,band){
  return series.map(x=>{const k=el('span'),i=el('i');i.style.borderTopColor=C[x.role];i.style.background=band?C[x.role]+'40':'transparent';if(x.role==='alt')i.style.borderTopStyle='dashed';k.append(i,document.createTextNode(x.label));return k})
 }
@@ -165,7 +226,7 @@ function tlabel(t){
 }
 let geo
 function draw(p=1){
- if(!cur)return
+ if(!cur||cur.tests)return
  const ch=cur.chart,u=ch.unit,[g,w,h]=canvas($('plot'))
  theme()
  const[x0,x1]=ch.hours,L=u==='MW'||u==='$M'?52:44,R=12,T_=14,B=26
