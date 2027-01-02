@@ -45,21 +45,21 @@ function update(){
  canvas.width=W*D;canvas.height=H*D;c.scale(D,D)
  const low=cold?-24:0,high=cold?-12:100
  const x=t=>34+(W-52)*t/150,y=a=>H-40-(a-low)/(high-low)*(H-68)
- c.font='13px Arial';c.textBaseline='middle';c.textAlign='right'
- c.fillStyle='#dcecf3';c.fillRect(x(cold?0:v),28,x(cold?v:v+30)-x(cold?0:v),H-68)
+ c.font='11px ui-monospace,SFMono-Regular,Menlo,monospace';c.textBaseline='middle';c.textAlign='right'
+ c.fillStyle='rgba(90,166,196,.16)';c.fillRect(x(cold?0:v),28,x(cold?v:v+30)-x(cold?0:v),H-68)
  const line=(y0,color)=>{c.beginPath();c.moveTo(x(0),y0);c.lineTo(x(150),y0);c.strokeStyle=color;c.stroke()}
  for(let a=low;a<=high;a+=cold?3:25){
-  line(y(a),'#d5dde2');c.fillStyle='#56606a';c.fillText(a,27,y(a))
+  line(y(a),'rgba(168,220,240,.09)');c.fillStyle='#7fa9bb';c.fillText(a,27,y(a))
  }
- c.setLineDash([5,5]);c.lineWidth=1.6;line(y(cold?-18:25),'#5f6b74');c.setLineDash([])
+ c.setLineDash([5,5]);c.lineWidth=1.6;line(y(cold?-18:25),'#f2937a');c.setLineDash([])
  c.textAlign='center'
  for(let i=0;i<=150;i+=30)c.fillText(i,x(i),H-23)
- c.font='13px Space,Arial';c.fillText('Minutes',W/2+8,H-7)
- c.lineWidth=3;c.lineJoin='round';c.strokeStyle='#2a6f8c';c.beginPath()
+ c.fillText('MINUTES',W/2+8,H-7)
+ c.lineWidth=3;c.lineJoin='round';c.strokeStyle='#a8dcf0';c.shadowColor='#a8dcf0';c.shadowBlur=8;c.beginPath()
  data.forEach((a,t)=>c.lineTo(x(t),y(a)));c.stroke()
  const time=cold?v:v+30
- c.fillStyle='#2a6f8c';c.beginPath();c.arc(x(time),y(data[time]),5,0,Math.PI*2);c.fill()
- if(v||!cold)c.fillText(cold?'Cooling off':'Crusher on',Math.min(W-42,Math.max(68,x(cold?v/2:v+15))),13)
+ c.shadowBlur=0;c.fillStyle='#a8dcf0';c.beginPath();c.arc(x(time),y(data[time]),5,0,Math.PI*2);c.fill()
+ if(v||!cold)c.fillText(cold?'COOLING OFF':'CRUSHER ON',Math.min(W-42,Math.max(68,x(cold?v/2:v+15))),13)
 }
 tabs.forEach(b=>b.onclick=()=>choose(b.dataset.mode==='cold'))
 $('reset').onclick=()=>choose(cold)

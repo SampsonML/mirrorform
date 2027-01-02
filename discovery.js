@@ -65,22 +65,22 @@
   }
   if(note.textContent!==caption)note.textContent=caption
   const x=t=>27+(W-45)*t/120,y=a=>H-33-(H-73)*a/9
-  const copper='#a8dcf0',paper='#f3f6f8',grey='#b7bec4'
+  const copper='#a8dcf0',paper='#f3f6f8',grey='#7fa9bb'
   ctx.clearRect(0,0,W,H)
-  ctx.font='13px Space,Arial';ctx.textBaseline='middle'
+  ctx.font='11px ui-monospace,SFMono-Regular,Menlo,monospace';ctx.textBaseline='middle'
   function line(x1,y1,x2,y2,color,w=1){
    ctx.beginPath();ctx.moveTo(x1,y1);ctx.lineTo(x2,y2);ctx.strokeStyle=color;ctx.lineWidth=w;ctx.stroke()
   }
   ctx.textAlign='right'
   for(let a=0;a<=8;a+=2){
-   line(x(0),y(a),x(120),y(a),'#2c3238')
+   line(x(0),y(a),x(120),y(a),'rgba(168,220,240,.09)')
    ctx.fillStyle=grey;ctx.fillText(a,16,y(a))
   }
   ctx.textAlign='center'
   for(let t=0;t<=120;t+=30)ctx.fillText(t===60?'60 min':String(t),x(t),H-13)
   ctx.fillText('°C',12,21)
-  ctx.fillText('First hour',x(30),21)
-  ctx.fillStyle=k>=2?copper:grey;ctx.fillText('Forecast',x(90),21)
+  ctx.fillText('FIRST HOUR',x(30),21)
+  ctx.fillStyle=k>=2?copper:grey;ctx.fillText('FORECAST',x(90),21)
   ctx.setLineDash([4,5]);line(x(60),35,x(60),y(0),'#6f7a83');ctx.setLineDash([])
   const end=k===2?60+Math.round(60*ease(p/.8)):k===3?120:60
   const fn=k===1?fit((Math.exp(6*ease((p-.12)/.78))-1)/(Math.exp(6)-1)):predict
