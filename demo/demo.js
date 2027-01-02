@@ -10,7 +10,8 @@ function theme(){ // chart colours come from CSS variables in demo.css
 theme()
 const SITES=[
  {id:'cold-store',name:'Cold store',place:'Dallas–Fort Worth, TX',icon:'<path d="M12 2v20M3.3 7l17.4 10M3.3 17L20.7 7M9 4l3 3 3-3M9 20l3-3 3 3"/>'},
- {id:'mine',name:'Mine site microgrid',place:'Pilbara, WA',icon:'<path d="M2 20l6-9 4 5 3-4 7 8z"/><circle cx="17" cy="5" r="2.2"/><path d="M17 .8v1M21.2 5h-1M12.8 5h1"/>'}
+ {id:'mine',name:'Mine site microgrid',place:'Pilbara, WA',icon:'<path d="M2 20l6-9 4 5 3-4 7 8z"/><circle cx="17" cy="5" r="2.2"/><path d="M17 .8v1M21.2 5h-1M12.8 5h1"/>'},
+ {id:'datacenter',name:'AI data center',place:'Dallas–Fort Worth, TX',icon:'<rect x="4" y="2.5" width="16" height="5.5" rx="1"/><rect x="4" y="9.25" width="16" height="5.5" rx="1"/><rect x="4" y="16" width="16" height="5.5" rx="1"/><path d="M7 5.25h4M7 12h4M7 18.75h4"/><circle cx="16.5" cy="5.25" r=".6"/><circle cx="16.5" cy="12" r=".6"/><circle cx="16.5" cy="18.75" r=".6"/>'}
 ]
 const WORDS={
  'peak-shutdown':['switch','3','7','spike','afternoon','turn off'],
@@ -27,7 +28,12 @@ const WORDS={
  'generator-trip':['trip','fails','generator fail','breakdown','critical','week'],
  'battery-maintenance':['maintenance','battery out','battery down','service','48'],
  'mine-how-sure':['sure','confident','certain','uncertain','trust'],
- 'mine-track-record':['track record','accurate','accuracy','tested','validated','how good','evidence','proof','never saw']
+ 'mine-track-record':['track record','accurate','accuracy','tested','validated','how good','evidence','proof','never saw'],
+ 'add-racks':['rack','racks','gpu','headroom','capacity','expand','add','n+1','how many'],
+ 'chiller-trip':['chiller','trip','fail','heat wave','throttle','coolant','inlet','standby'],
+ 'shift-training':['training','jobs','pause','shift','price','spike','schedule','defer','delay'],
+ 'water-energy':['water','tower','towers','dry','wue','pue','evaporative','drought','switch-over'],
+ 'dc-track-record':['track record','accurate','accuracy','tested','validated','how good','evidence','proof','never saw']
 }
 const data={}
 let site,cur,busy=false,anim=0
@@ -59,7 +65,7 @@ async function open(id,sid){
  $('chips').replaceChildren(...D.scenarios.map(s=>{const b=el('button',null,s.short);b.type='button';b.dataset.id=s.id;b.setAttribute('aria-pressed','false');b.onclick=()=>ask(s.id);return b}))
  $('log').replaceChildren()
  const s=D.scenarios.find(x=>x.id===sid)||D.scenarios[0]
- const w=el('div','msg bot');w.append(botHead(),el('p',null,'I’m the twin of the '+D.site.name.toLowerCase()+' in '+D.site.place+'. Pick a question below or type your own. This is a recorded session: every number was computed by the twin on simulated data.'))
+ const w=el('div','msg bot');w.append(botHead(),el('p',null,'I’m the twin of the '+D.site.name.replace(/^[A-Z](?=[a-z])/,c=>c.toLowerCase())+' in '+D.site.place+'. Pick a question below or type your own. This is a recorded session: every number was computed by the twin on simulated data.'))
  $('log').append(w)
  replay(s)
 }
@@ -214,8 +220,8 @@ function canvas(c){
  const g=c.getContext('2d');g.setTransform(r,0,0,r,0,0);g.clearRect(0,0,w,h)
  return[g,w,h]
 }
-function yfmt(v,u){v=Math.round(v*100)/100;return u==='°F'?m(v)+'°':u==='%'?v+'%':u==='$M'?'$'+v.toFixed(1)+'M':u==='MW'?v+' MW':m(v)}
-function vfmt(v,u){return u==='°F'?m(v.toFixed(1))+' °F':u==='%'?v.toFixed(0)+'%':u==='$M'?'$'+v.toFixed(2)+'M':u==='MW'?v.toFixed(1)+' MW':u==='$/MWh'?'$'+Math.round(v).toLocaleString()+'/MWh':u==='units'?v.toFixed(v%1?1:0)+' running':m(v)}
+function yfmt(v,u){v=Math.round(v*100)/100;return u==='°F'||u==='°C'?m(v)+'°':u==='Mgal'?v+'M':u==='%'?v+'%':u==='$M'?'$'+v.toFixed(1)+'M':u==='MW'?v+' MW':m(v)}
+function vfmt(v,u){return u==='°F'||u==='°C'?m(v.toFixed(1))+' '+u:u==='Mgal'?v.toFixed(2)+'M gal':u==='%'?v.toFixed(0)+'%':u==='$M'?'$'+v.toFixed(2)+'M':u==='MW'?v.toFixed(1)+' MW':u==='$/MWh'?'$'+Math.round(v).toLocaleString()+'/MWh':u==='units'?v.toFixed(v%1?1:0)+' running':m(v)}
 function clock(h){h=((h%24)+24)%24;const H=Math.floor(h),M=Math.round((h-H)*60);const hh=H%12||12;return hh+(M?':'+String(M).padStart(2,'0'):'')+(H<12?' am':' pm')}
 function tlabel(t){
  const ch=cur.chart
@@ -229,14 +235,15 @@ function draw(p=1){
  if(!cur||cur.tests)return
  const ch=cur.chart,u=ch.unit,[g,w,h]=canvas($('plot'))
  theme()
- const[x0,x1]=ch.hours,L=u==='MW'||u==='$M'?52:44,R=12,T_=14,B=26
+ const[x0,x1]=ch.hours,L=u==='MW'||u==='$M'||u==='Mgal'?52:44,R=12,T_=14,B=26
  let y0,y1
  if(ch.y){[y0,y1]=ch.y}else{
   const all=ch.series.flatMap(s=>s.t.flatMap((t,i)=>t>=x0&&t<=x1?[s.lo[i],s.hi[i]]:[]))
   if(ch.limit)all.push(ch.limit.v)
   const lo=Math.min(...all),hi=Math.max(...all),pad=(hi-lo)*.08||1
-  y0=u==='°F'?Math.floor(lo-.5):Math.max(0,lo-pad);y1=u==='°F'?Math.ceil(hi+.5):hi+pad
-  if(u==='$M'||u==='MW'||u==='units')y0=0
+  const deg=u==='°F'||u==='°C'
+  y0=deg?Math.floor(lo-.5):ch.signed?lo-pad:Math.max(0,lo-pad);y1=deg?Math.ceil(hi+.5):hi+pad
+  if(!ch.signed&&(u==='$M'||u==='MW'||u==='units'||u==='Mgal'))y0=0
  }
  const X=t=>L+(t-x0)/(x1-x0)*(w-L-R),Y=v=>T_+(y1-v)/(y1-y0)*(h-T_-B)
  geo={X,Y,x0,x1,L,R,w,h,T:T_,B}
@@ -295,7 +302,7 @@ function mini(p){
   g.fillText('peak $'+Math.round(s.v[top]).toLocaleString()+'/MWh at '+tlabel(Math.floor(s.t[top])),X(s.t[top])+(g.textAlign==='left'?7:-7),11)
   $('mini').setAttribute('aria-label','Electricity price peaks at $'+Math.round(s.v[top])+' per MWh around '+tlabel(Math.floor(s.t[top])))
  }else{
-  g.textAlign='left';g.fillStyle=T.axis;g.fillText(Math.round(mx/1.08)+' MW',geo.L-40,11)
+  g.textAlign='left';g.fillStyle=T.axis;g.fillText(Math.round(mx/1.08)+' '+(mi.unit||'MW'),geo.L-40,11)
   $('mini').setAttribute('aria-label',mi.title+': '+mi.series.map(s=>s.label).join(' and '))
  }
 }
