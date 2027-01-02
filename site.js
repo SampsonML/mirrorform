@@ -73,5 +73,5 @@ if(!motion.matches){
   target.animate([{opacity:0,transform:'translateY(16px)'},{opacity:1,transform:'none'}],{duration:620,easing:'ease-out',delay:Number(target.dataset.delay)||0,fill:'backwards'})
   observer.unobserve(target)
  }),{threshold:.08})
- document.querySelectorAll('h1,.hero p,.hero .action,h2,.block p,article,.experiment,.discovery').forEach((el,i)=>{el.dataset.delay=(i%4)*65;observer.observe(el)})
+ document.querySelectorAll('h1,.hero p,.assure,.hero .action,h2,.block p,article,.experiment,.discovery').forEach((el,i)=>{el.dataset.delay=(i%4)*65;observer.observe(el)})
 }

@@ -179,3 +179,9 @@ footer .brand img{width:150px}
 .points h3{font-size:clamp(20px,1.6vw,24px);color:var(--accent)}
 .points p{margin-top:12px;font-size:16px;line-height:1.5;color:#c9d1d7}
 @media(max-width:920px){.lhead{grid-template-columns:1fr;gap:18px}.points{grid-template-columns:1fr}}
+
+/* hero badges: local by design */
+.assure{list-style:none;margin:-6px auto 30px;padding:0;display:flex;flex-wrap:wrap;justify-content:center;gap:8px}
+.assure li{display:flex;align-items:center;gap:8px;padding:7px 12px;border:1px solid rgba(168,220,240,.28);border-radius:3px;background:rgba(168,220,240,.06);font:12px/1.3 ui-monospace,SFMono-Regular,Menlo,monospace;letter-spacing:.06em;text-transform:uppercase;color:var(--accent)}
+.assure li:before{content:'';width:6px;height:6px;background:var(--accent);box-shadow:0 0 8px var(--accent)}
+@media(max-width:920px){.assure{margin:-8px auto 26px;max-width:440px}.assure li{font-size:11px}}
