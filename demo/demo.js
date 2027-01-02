@@ -1,7 +1,13 @@
 const $=id=>document.getElementById(id)
 const still=matchMedia('(prefers-reduced-motion: reduce)')
-const C={base:'#8d9aa7',plan:'#a8dcf0',alt:'#5aa6c4',risk:'#f2937a'}
-const SHADE={cool:'rgba(90,166,196,.14)',risk:'rgba(242,147,122,.11)',info:'rgba(154,166,176,.09)'}
+const C={},SHADE={},T={}
+function theme(){ // chart colours come from CSS variables in demo.css
+ const v=n=>getComputedStyle(document.documentElement).getPropertyValue('--'+n).trim()
+ for(const k of['base','plan','alt','risk'])C[k]=v('c-'+k)
+ for(const k of['cool','risk','info'])SHADE[k]=v('s-'+k)
+ Object.assign(T,{grid:v('c-grid'),axis:v('c-axis'),label:v('c-label'),limit:v('c-limit'),tested:v('c-tested'),dot:v('c-dot'),font:v('c-font'),glow:+v('c-glow')||0,band:v('c-band')||'2e'})
+}
+theme()
 const SITES=[
  {id:'cold-store',name:'Cold store',place:'Dallas–Fort Worth, TX',icon:'<path d="M12 2v20M3.3 7l17.4 10M3.3 17L20.7 7M9 4l3 3 3-3M9 20l3-3 3 3"/>'},
  {id:'mine',name:'Mine site microgrid',place:'Pilbara, WA',icon:'<path d="M2 20l6-9 4 5 3-4 7 8z"/><circle cx="17" cy="5" r="2.2"/><path d="M17 .8v1M21.2 5h-1M12.8 5h1"/>'}
@@ -161,7 +167,8 @@ let geo
 function draw(p=1){
  if(!cur)return
  const ch=cur.chart,u=ch.unit,[g,w,h]=canvas($('plot'))
- const[x0,x1]=ch.hours,L=u==='MW'||u==='$M'?52:44,R=12,T=14,B=26
+ theme()
+ const[x0,x1]=ch.hours,L=u==='MW'||u==='$M'?52:44,R=12,T_=14,B=26
  let y0,y1
  if(ch.y){[y0,y1]=ch.y}else{
   const all=ch.series.flatMap(s=>s.t.flatMap((t,i)=>t>=x0&&t<=x1?[s.lo[i],s.hi[i]]:[]))
@@ -170,39 +177,39 @@ function draw(p=1){
   y0=u==='°F'?Math.floor(lo-.5):Math.max(0,lo-pad);y1=u==='°F'?Math.ceil(hi+.5):hi+pad
   if(u==='$M'||u==='MW'||u==='units')y0=0
  }
- const X=t=>L+(t-x0)/(x1-x0)*(w-L-R),Y=v=>T+(y1-v)/(y1-y0)*(h-T-B)
- geo={X,Y,x0,x1,L,R,w,h,T,B}
- g.font='12px Helvetica Neue, Arial, sans-serif'
+ const X=t=>L+(t-x0)/(x1-x0)*(w-L-R),Y=v=>T_+(y1-v)/(y1-y0)*(h-T_-B)
+ geo={X,Y,x0,x1,L,R,w,h,T:T_,B}
+ g.font=T.font
  for(const[a,b,lab,kind]of ch.shade||[]){
   const A=X(Math.max(a,x0)),Bx=X(Math.min(b,x1))
-  g.fillStyle=SHADE[kind]||SHADE.info;g.fillRect(A,T,Bx-A,h-T-B)
-  g.fillStyle='#9aa6b0';g.textAlign='left';g.fillText(lab,A+5,T+12)
+  g.fillStyle=SHADE[kind]||SHADE.info;g.fillRect(A,T_,Bx-A,h-T_-B)
+  g.fillStyle=T.label;g.textAlign='left';g.fillText(lab,A+5,T_+12)
  }
- if(ch.validated){g.fillStyle='rgba(168,220,240,.07)';g.fillRect(X(0),T,X(ch.validated)-X(0),h-T-B);g.fillStyle='#9aa6b0';g.textAlign='left';g.fillText('tested',X(0)+5,T+12)}
+ if(ch.validated){g.fillStyle=T.tested;g.fillRect(X(0),T_,X(ch.validated)-X(0),h-T_-B);g.fillStyle=T.label;g.textAlign='left';g.fillText('tested',X(0)+5,T_+12)}
  const span=y1-y0,raw=span/5,mag=Math.pow(10,Math.floor(Math.log10(raw))),step=Math.max([1,2,2.5,5,10].map(k=>k*mag).find(k=>k>=raw),u==='units'?1:0)
- g.strokeStyle='rgba(168,220,240,.08)';g.lineWidth=1;g.fillStyle='#7d8893';g.textAlign='right'
+ g.strokeStyle=T.grid;g.lineWidth=1;g.fillStyle=T.axis;g.textAlign='right'
  for(let v=Math.ceil(y0/step)*step;v<=y1+1e-9;v+=step){g.beginPath();g.moveTo(L,Math.round(Y(v))+.5);g.lineTo(w-R,Math.round(Y(v))+.5);g.stroke();g.fillText(yfmt(v,u),L-8,Y(v)+4)}
  g.textAlign='center'
  for(const[t,lab]of ch.ticks||[])if(t>=x0&&t<=x1)g.fillText(lab,Math.min(Math.max(X(t),L+14),w-R-18),h-7)
  if(ch.limit){
-  g.strokeStyle='#f2937a';g.setLineDash([5,4]);g.beginPath();g.moveTo(L,Y(ch.limit.v));g.lineTo(w-R,Y(ch.limit.v));g.stroke();g.setLineDash([])
-  g.fillStyle='#f2937a';g.textAlign='left';g.fillText(m(ch.limit.label),L+6+(ch.validated?X(ch.validated)-L:0),Y(ch.limit.v)-6)
+  g.strokeStyle=T.limit;g.setLineDash([5,4]);g.beginPath();g.moveTo(L,Y(ch.limit.v));g.lineTo(w-R,Y(ch.limit.v));g.stroke();g.setLineDash([])
+  g.fillStyle=T.limit;g.textAlign='left';g.fillText(m(ch.limit.label),L+6+(ch.validated?X(ch.validated)-L:0),Y(ch.limit.v)-6)
  }
  const xe=x0+(x1-x0)*p
  g.save();g.beginPath();g.rect(0,0,X(xe)+1,h);g.clip()
  const pts=s=>s.t.map((t,i)=>i).filter(i=>s.t[i]>=x0&&s.t[i]<=x1)
  for(const s of ch.series){
   const k=pts(s);if(s.lo.every((v,i)=>v===s.hi[i]))continue
-  g.fillStyle=C[s.role]+'2e';g.beginPath()
+  g.fillStyle=C[s.role]+T.band;g.beginPath()
   k.forEach((i,j)=>j?g.lineTo(X(s.t[i]),Y(s.hi[i])):g.moveTo(X(s.t[i]),Y(s.hi[i])))
   k.slice().reverse().forEach(i=>g.lineTo(X(s.t[i]),Y(s.lo[i])));g.fill()
  }
  for(const s of ch.series){
   const k=pts(s)
-  g.strokeStyle=C[s.role];g.lineWidth=2;g.shadowColor=C[s.role];g.shadowBlur=s.role==='base'?0:10
+  g.strokeStyle=C[s.role];g.lineWidth=2;g.shadowColor=C[s.role];g.shadowBlur=s.role==='base'?0:T.glow
   g.setLineDash(s.role==='alt'?[6,4]:[]);g.beginPath()
   k.forEach((i,j)=>j?g.lineTo(X(s.t[i]),Y(s.mid[i])):g.moveTo(X(s.t[i]),Y(s.mid[i])));g.stroke();g.setLineDash([]);g.shadowBlur=0
-  if(ch.x==='month')k.forEach(i=>{g.fillStyle=C[s.role];g.beginPath();g.arc(X(s.t[i]),Y(s.mid[i]),4,0,7);g.fill();g.strokeStyle='#101215';g.lineWidth=2;g.stroke()})
+  if(ch.x==='month')k.forEach(i=>{g.fillStyle=C[s.role];g.beginPath();g.arc(X(s.t[i]),Y(s.mid[i]),4,0,7);g.fill();g.strokeStyle=T.dot;g.lineWidth=2;g.stroke()})
  }
  g.restore()
  $('plot').setAttribute('aria-label',m(ch.title+'. '+cur.kpis.filter(k=>k.value!=='—').map(k=>k.label+': '+k.value+(k.sub?' ('+k.sub+')':'')).join('. ')))
@@ -220,14 +227,14 @@ function mini(p){
   g.strokeStyle=C[s.role];g.lineWidth=1.6;g.beginPath();k.forEach((i,j)=>j?g.lineTo(X(s.t[i]),Y(s.v[i])):g.moveTo(X(s.t[i]),Y(s.v[i])));g.stroke()
  }
  g.restore()
- g.font='12px Helvetica Neue, Arial, sans-serif';g.fillStyle='#cfd7dc'
+ g.font=T.font;g.fillStyle=T.label
  if(mi.peak){
   const s=mi.series[0],k=s.t.map((t,i)=>i).filter(i=>s.t[i]>=x0&&s.t[i]<=x1),top=k.reduce((a,i)=>s.v[i]>s.v[a]?i:a,k[0])
   g.textAlign=X(s.t[top])>w-130?'right':'left'
   g.fillText('peak $'+Math.round(s.v[top]).toLocaleString()+'/MWh at '+tlabel(Math.floor(s.t[top])),X(s.t[top])+(g.textAlign==='left'?7:-7),11)
   $('mini').setAttribute('aria-label','Electricity price peaks at $'+Math.round(s.v[top])+' per MWh around '+tlabel(Math.floor(s.t[top])))
  }else{
-  g.textAlign='left';g.fillStyle='#7d8893';g.fillText(Math.round(mx/1.08)+' MW',geo.L-40,11)
+  g.textAlign='left';g.fillStyle=T.axis;g.fillText(Math.round(mx/1.08)+' MW',geo.L-40,11)
   $('mini').setAttribute('aria-label',mi.title+': '+mi.series.map(s=>s.label).join(' and '))
  }
 }

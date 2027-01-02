@@ -1,5 +1,5 @@
 @font-face{font-family:Space;src:url(../assets/space-grotesk.ttf) format('truetype');font-weight:300 700;font-display:swap}
-:root{--bg:#0b0d10;--carbon:#101215;--panel:rgba(22,26,31,.72);--line:rgba(168,220,240,.09);--line2:rgba(168,220,240,.16);--paper:#f3f6f8;--muted:#9aa6b0;--dim:#6f7a84;--ice:#a8dcf0;--reef:#5aa6c4;--deep:#2a6f8c;--coral:#f2937a;color-scheme:dark}
+:root{--c-base:#8d9aa7;--c-plan:#a8dcf0;--c-alt:#5aa6c4;--c-risk:#f2937a;--s-cool:rgba(90,166,196,.14);--s-risk:rgba(242,147,122,.11);--s-info:rgba(154,166,176,.09);--c-grid:rgba(168,220,240,.08);--c-axis:#7d8893;--c-label:#9aa6b0;--c-limit:#f2937a;--c-tested:rgba(168,220,240,.07);--c-dot:#101215;--c-font:12px Helvetica Neue,Arial,sans-serif;--c-glow:10;--c-band:2e;--bg:#0b0d10;--carbon:#101215;--panel:rgba(22,26,31,.72);--line:rgba(168,220,240,.09);--line2:rgba(168,220,240,.16);--paper:#f3f6f8;--muted:#9aa6b0;--dim:#6f7a84;--ice:#a8dcf0;--reef:#5aa6c4;--deep:#2a6f8c;--coral:#f2937a;color-scheme:dark}
 *{box-sizing:border-box}
 html,body{margin:0;height:100%}
 body{font:15px/1.5 "Helvetica Neue",Arial,sans-serif;color:var(--paper);background:var(--bg);background-image:radial-gradient(1100px 600px at 70% -10%,rgba(90,166,196,.13),transparent 60%),radial-gradient(800px 500px at -10% 110%,rgba(42,111,140,.12),transparent 60%);background-attachment:fixed}
@@ -120,6 +120,25 @@ input:focus{outline:none;border-color:var(--ice);box-shadow:0 0 0 3px rgba(168,2
 form button{width:44px;border-radius:11px;background:var(--ice);color:var(--bg);font-size:18px;font-weight:700}
 form button:hover{background:var(--paper)}
 
+/* Telemetry look: mission-control consoles. Monospace readouts, bracketed frames, numbered channels. */
+:root{--bg:#06080b;--panel:rgba(10,14,18,.6);--line:rgba(168,220,240,.13);--line2:rgba(168,220,240,.22);
+ --c-grid:rgba(168,220,240,.09);--c-axis:#7fa9bb;--c-label:#a8dcf0;--c-font:11px ui-monospace,SFMono-Regular,Menlo,monospace;--c-glow:6;--c-tested:rgba(168,220,240,.06)}
+body{background-image:radial-gradient(900px 500px at 60% -20%,rgba(90,166,196,.1),transparent 60%)}
+.board{counter-reset:ch}
+.kpi,.panel,.card{border-radius:2px;backdrop-filter:none;position:relative;
+ background-image:linear-gradient(var(--ice),var(--ice)),linear-gradient(var(--ice),var(--ice)),linear-gradient(var(--ice),var(--ice)),linear-gradient(var(--ice),var(--ice));
+ background-size:10px 1px,1px 10px,10px 1px,1px 10px;background-repeat:no-repeat;background-position:0 0,0 0,100% 100%,100% 100%;background-color:var(--panel)}
+.kpi:after{display:none}
+.kpi,.panel{counter-increment:ch}
+.kpi .l:before,.phead h2:before{content:'CH-0' counter(ch) '  ';color:var(--dim)}
+.kpi .l,.card .lab,.label,.crumb,.status,.tag,.phead h2,.mhead p,.legend{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;text-transform:uppercase;letter-spacing:.08em;font-size:11px}
+.phead h2{font-size:12px;color:var(--ice)}
+.kpi .v,.card .d,.tip{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;letter-spacing:-.02em}
+.kpi .v{font-size:clamp(20px,1.9vw,27px);text-shadow:0 0 14px rgba(168,220,240,.3)}
+h1{text-transform:uppercase;letter-spacing:.02em;font-size:clamp(24px,2.2vw,32px)}
+.status,.chips button,input,form button,.msg.user,.sites button{border-radius:2px}
+.msg.user{background:rgba(168,220,240,.07)}
+.rail,.assistant{background:rgba(6,8,11,.85)}
 @media (max-width:1280px){.shell{grid-template-columns:200px minmax(0,1fr) 360px}.logo img{width:140px}}
 @media (max-width:1080px){
  .shell{display:block;height:auto}
